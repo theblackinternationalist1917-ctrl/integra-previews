@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>East Lansing Locksmith | 24/7 Emergency Auto, Home &amp; Commercial Locksmith</title>
+  <meta name="description" content="24/7 emergency locksmith in East Lansing &amp; Lansing, MI. Fast car lockouts, home rekeying, and commercial access control. Call (517) 763-6906." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c111d;
+      --surface: #141c2e;
+      --card: #1a243b;
+      --border: #273452;
+      --text: #f3f6fc;
+      --muted: #a6b4cf;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-ink: #111827;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 72px;
+    }
+    h1, h2, h3, .brand {
+      font-family: "Space Grotesk", -apple-system, sans-serif;
+    }
+    .badge-24, .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top bar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(12, 17, 29, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .badge-24 {
+      background: rgba(34, 197, 94, 0.15); color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: 0.94rem; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: var(--accent-ink);
+      font-weight: 700; padding: 12px 20px; border-radius: 10px;
+      border: none; cursor: pointer; font-size: 0.98rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--card); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background: radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.14), transparent 55%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 36px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); font-weight: 700; font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 540px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 0.9rem; }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
+
+    /* Quick Dispatch Card */
+    .dispatch-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .dispatch-card h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .dispatch-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; padding: 11px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 0.96rem;
+    }
+    .field input:focus, .field select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .form-msg { margin-top: 10px; font-size: 0.9rem; color: #4ade80; display: none; }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    .sec-title { font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); margin-bottom: 30px; max-width: 620px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
+    .card ul { list-style: none; color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; }
+    .card ul li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    .areas { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.9rem; color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+    /* Sticky mobile call bar */
+    .mobile-bar {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .mobile-bar .btn { width: 100%; font-size: 1.05rem; padding: 14px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-bar { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span>East Lansing Locksmith</span>
+        <span class="badge-24">24/7 Open</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#areas">Service Area</a>
+        <a href="#dispatch">Request Callback</a>
+      </nav>
+      <a class="btn" href="tel:5177636906">Call (517) 763-6906</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> 24/7 Mobile Locksmith · East Lansing &amp; Lansing, MI</div>
+          <h1>Locked Out? Fast Local Locksmith Dispatch — Day or Night.</h1>
+          <p class="lead">
+            Immediate mobile locksmith service for cars, homes, and businesses across East Lansing, MSU campus, and Greater Lansing. Upfront pricing before we touch a lock.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="tel:5177636906">Call Now: (517) 763-6906</a>
+            <a class="btn btn-outline" href="#services">View Services</a>
+          </div>
+          <div class="trust-row">
+            <span><span class="dot"></span> Open 24 Hours / 7 Days</span>
+            <span><span class="dot"></span> Auto, Home &amp; Commercial</span>
+            <span><span class="dot"></span> Fast Local Arrival</span>
+          </div>
+        </div>
+
+        <div class="dispatch-card" id="dispatch">
+          <h2>Request Immediate Callback</h2>
+          <p>Need a quote or fast dispatch? Leave your number and what you need unlocked.</p>
+          <form id="quoteForm">
+            <div class="field">
+              <label for="service">What do you need help with?</label>
+              <select id="service" name="service">
+                <option>Car / Truck Lockout</option>
+                <option>House / Apartment Lockout</option>
+                <option>Lock Rekeying or Replacement</option>
+                <option>Commercial Lock / Access Control</option>
+                <option>Car Key Replacement / Extraction</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="location">Location (e.g., East Lansing / MSU / Okemos)</label>
+              <input id="location" name="location" type="text" placeholder="East Lansing, MI" required />
+            </div>
+            <div class="field">
+              <label for="phone">Your Phone Number</label>
+              <input id="phone" name="phone" type="tel" placeholder="(517) 555-0199" required />
+            </div>
+            <button class="btn" type="submit" style="width: 100%; margin-top: 6px;">Request Fast Callback</button>
+            <div class="form-msg" id="formMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <h2 class="sec-title">24/7 Locksmith Services</h2>
+        <p class="sec-sub">Damage-free entry, clean lock hardware, and rapid mobile service wherever you are in the Greater Lansing area.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Automotive Locksmith</h3>
+            <p>Locked keys in the car or trunk? Mobile rescue anywhere in East Lansing or Lansing.</p>
+            <ul>
+              <li>Emergency car &amp; truck unlocking</li>
+              <li>Broken key extraction</li>
+              <li>Transponder &amp; fob assistance</li>
+              <li>Ignition &amp; door lock repair</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Residential Locksmith</h3>
+            <p>Protect your house or apartment with fast rekeying, deadbolts, and lockout entry.</p>
+            <ul>
+              <li>24/7 house &amp; apartment lockouts</li>
+              <li>Move-in lock rekeying</li>
+              <li>Deadbolt &amp; smart lock installation</li>
+              <li>High-security lock upgrades</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Commercial &amp; Access Control</h3>
+            <p>Reliable security hardware and master key systems for local Lansing businesses.</p>
+            <ul>
+              <li>Commercial rekeying &amp; master keys</li>
+              <li>High-security electronic locks</li>
+              <li>Panic bars &amp; door closers</li>
+              <li>Office &amp; storefront lockouts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="areas">
+      <div class="wrap">
+        <h2 class="sec-title">Serving East Lansing &amp; Surrounding Areas</h2>
+        <p class="sec-sub">Mobile technicians dispatched directly to your home, workplace, or roadside location.</p>
+        <div class="areas">
+          <span class="pill">East Lansing</span>
+          <span class="pill">MSU Campus</span>
+          <span class="pill">Lansing</span>
+          <span class="pill">Okemos</span>
+          <span class="pill">Haslett</span>
+          <span class="pill">DeWitt</span>
+          <span class="pill">Holt</span>
+          <span class="pill">Bath</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div><strong>East Lansing Locksmith</strong> · Lansing &amp; East Lansing, MI · Open 24 Hours</div>
+      <div>
+        <a href="tel:5177636906">(517) 763-6906</a> ·
+        <a href="mailto:eastlansinglocksmith@hotmail.com">eastlansinglocksmith@hotmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn" href="tel:5177636906">Tap to Call 24/7 — (517) 763-6906</a>
+  </div>
+
+  <script>
+    document.getElementById("quoteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const svc = document.getElementById("service").value;
+      const loc = document.getElementById("location").value;
+      const ph = document.getElementById("phone").value;
+      const msg = document.getElementById("formMsg");
+      msg.textContent = "Callback request ready — for fastest 24/7 dispatch, call (517) 763-6906 now.";
+      msg.style.display = "block";
+      window.location.href = "mailto:eastlansinglocksmith@hotmail.com?subject=" +
+        encodeURIComponent("24/7 Locksmith Request: " + svc) +
+        "&body=" + encodeURIComponent("Service: " + svc + "\nLocation: " + loc + "\nPhone: " + ph);
+    });
+  </script>
+</body>
+</html>

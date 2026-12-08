@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Cut LLC | Snow Plowing, Lawn Care &amp; Landscaping in Lansing &amp; East Lansing, MI</title>
+  <meta name="description" content="Year-round snow plowing, lawn mowing, mulching, and property maintenance in Lansing &amp; East Lansing, MI. Call (517) 202-9556 for a free quote." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8faf8;
+      --surface: #ffffff;
+      --ink: #112018;
+      --muted: #4b5e53;
+      --border: #dce5df;
+      --brand: #15803d;
+      --brand-dark: #166534;
+      --winter: #0f172a;
+      --winter-accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 70px;
+    }
+    h1, h2, h3, .brand, .btn {
+      font-family: "Outfit", -apple-system, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      background: var(--winter); color: #e2e8f0; font-size: 0.86rem;
+      padding: 8px 0; text-align: center;
+    }
+    .topbar strong { color: var(--winter-accent); }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--brand-dark); }
+    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: 0.94rem; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--brand); color: #fff; font-weight: 700;
+      padding: 12px 20px; border-radius: 10px; border: none; cursor: pointer; font-size: 0.96rem;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--brand-dark); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #edf3ef; }
+
+    .hero { padding: 56px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.9fr; gap: 36px; align-items: center; }
+    .promo {
+      display: inline-block; background: #dcfce7; color: #166534;
+      font-weight: 700; font-size: 0.84rem; padding: 5px 12px; border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .lead { color: var(--muted); font-size: 1.06rem; margin-bottom: 24px; max-width: 540px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .meta { color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 16px; }
+
+    .quote-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px;
+      box-shadow: 0 14px 36px rgba(17, 32, 24, 0.07);
+    }
+    .quote-card h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .quote-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; padding: 11px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: #fff; color: var(--ink); font-size: 0.95rem;
+    }
+    .field input:focus, .field select:focus { outline: 2px solid var(--brand); border-color: transparent; }
+    .form-msg { margin-top: 10px; font-size: 0.9rem; color: var(--brand-dark); display: none; }
+
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    .sec-title { font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); margin-bottom: 28px; max-width: 620px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .card.featured { border-color: #38bdf8; background: #f0f9ff; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .card ul { list-style: none; color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; }
+    .card ul li::before { content: "✓ "; color: var(--brand); font-weight: 700; }
+
+    footer { border-top: 1px solid var(--border); padding: 30px 0; color: var(--muted); font-size: 0.9rem; }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+    .mobile-bar {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: #fff; border-top: 1px solid var(--border); padding: 10px 16px;
+    }
+    .mobile-bar .btn { width: 100%; font-size: 1.02rem; padding: 14px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-bar { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>Winter Snow Plowing Routes Open</strong> · Mon–Sat 7:00 AM – 7:30 PM · Serving Lansing &amp; East Lansing, MI
+  </div>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">One Cut LLC</div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#quote">Free Quote</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="tel:5172029556">Call (517) 202-9556</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="promo">10% Off Your First Service · Free Estimates</span>
+          <h1>Snow Plowing, Lawn Care &amp; Year-Round Property Maintenance in Lansing.</h1>
+          <p class="lead">
+            From winter driveway clearing and salting to weekly lawn mowing, shrub trimming, mulching, and seasonal cleanups — One Cut LLC keeps your Lansing &amp; East Lansing property sharp in every season.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="tel:5172029556">Call (517) 202-9556</a>
+            <a class="btn btn-outline" href="#services">See All Services</a>
+          </div>
+          <div class="meta">
+            <span>Mon–Sat: 7:00 AM – 7:30 PM</span>
+            <span>3310 Bardaville St Suite 7A, Lansing, MI 48906</span>
+          </div>
+        </div>
+
+        <div class="quote-card" id="quote">
+          <h2>Get Your Free Quote Today</h2>
+          <p>Tell us what your property needs — we reply quickly with a straightforward estimate.</p>
+          <form id="quoteForm">
+            <div class="field">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service">
+                <option>Snow Plowing &amp; Ice Removal</option>
+                <option>Weekly Lawn Mowing &amp; Edging</option>
+                <option>Shrub Trimming &amp; Mulching</option>
+                <option>Spring / Fall Leaf Cleanup</option>
+                <option>Full Year-Round Property Care</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="address">Property City / Neighborhood</label>
+              <input id="address" type="text" placeholder="East Lansing / Lansing, MI" required />
+            </div>
+            <div class="field">
+              <label for="phone">Your Phone Number</label>
+              <input id="phone" type="tel" placeholder="(517) 555-0199" required />
+            </div>
+            <button class="btn" type="submit" style="width: 100%; margin-top: 6px;">Request Free Quote (10% Off)</button>
+            <div class="form-msg" id="formMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <h2 class="sec-title">Year-Round Services</h2>
+        <p class="sec-sub">One dependable local crew for winter snow clearing and warm-weather lawn &amp; landscape upkeep.</p>
+        <div class="grid-3">
+          <div class="card featured">
+            <h3>Snow Plowing &amp; Winter Care</h3>
+            <p>Dependable residential and small-commercial snow removal across Greater Lansing.</p>
+            <ul>
+              <li>Driveway &amp; lot snow plowing</li>
+              <li>Walkway clearing &amp; salting</li>
+              <li>Seasonal contracts or per-push</li>
+              <li>Early-morning storm response</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Lawn Care &amp; Mowing</h3>
+            <p>Consistent, clean cuts that keep your yard healthy and tidy all summer.</p>
+            <ul>
+              <li>Weekly or bi-weekly mowing</li>
+              <li>String trimming &amp; sidewalk edging</li>
+              <li>Clipping cleanup &amp; blow-off</li>
+              <li>Residential &amp; rental properties</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Landscaping &amp; Cleanups</h3>
+            <p>Refresh beds, trim overgrown shrubs, and clear leaves before winter hits.</p>
+            <ul>
+              <li>Mulch installation &amp; bed edging</li>
+              <li>Shrub &amp; hedge trimming</li>
+              <li>Spring &amp; fall leaf cleanups</li>
+              <li>Brush &amp; yard debris haul-away</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap foot-row">
+      <div><strong>One Cut LLC</strong> · 3310 Bardaville St Suite 7A, Lansing, MI 48906 · Mon–Sat 7am–7:30pm</div>
+      <div>
+        <a href="tel:5172029556">(517) 202-9556</a> ·
+        <a href="mailto:onecutllc@yahoo.com">onecutllc@yahoo.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn" href="tel:5172029556">Tap to Call — (517) 202-9556</a>
+  </div>
+
+  <script>
+    document.getElementById("quoteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const svc = document.getElementById("service").value;
+      const addr = document.getElementById("address").value;
+      const ph = document.getElementById("phone").value;
+      const msg = document.getElementById("formMsg");
+      msg.textContent = "Quote request opened — or call (517) 202-9556 directly for fastest scheduling.";
+      msg.style.display = "block";
+      window.location.href = "mailto:onecutllc@yahoo.com?subject=" +
+        encodeURIComponent("Free Quote Request: " + svc) +
+        "&body=" + encodeURIComponent("Service: " + svc + "\nArea: " + addr + "\nPhone: " + ph);
+    });
+  </script>
+</body>
+</html>
